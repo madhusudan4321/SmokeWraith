@@ -49,7 +49,7 @@ export function AboutSection() {
                 </p>
                 <p>
                   My work spans frontend interfaces, backend REST APIs, real-time
-                  messaging workflows, and spatial database systems. Alongside
+                  messaging workflows, and database-backed web systems. Alongside
                   building real-world applications, I actively sharpen my skills
                   in data structures, algorithms, and database management systems.
                 </p>

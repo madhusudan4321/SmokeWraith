@@ -17,9 +17,14 @@ export const projects: Project[] = [
       "Socket.IO",
     ],
     thumbnail: "/images/projects/syncsphere.svg",
-    thumbnailAlt: "Architectural preview of SyncSphere real-time messaging and file-sharing platform",
-    githubUrl: process.env.NEXT_PUBLIC_SYNCSPHERE_GITHUB_URL?.trim() || null,
-    liveUrl: process.env.NEXT_PUBLIC_SYNCSPHERE_LIVE_URL?.trim() || null,
+    thumbnailAlt:
+      "Architectural preview of SyncSphere real-time messaging and file-sharing platform",
+    githubUrl:
+      process.env.NEXT_PUBLIC_SYNCSPHERE_GITHUB_URL?.trim() ||
+      "https://github.com/madhusudan4321/SyncSphere",
+    liveUrl:
+      process.env.NEXT_PUBLIC_SYNCSPHERE_LIVE_URL?.trim() ||
+      "https://syncsphere-frontend-next.vercel.app/",
     overview:
       "SyncSphere is a private social networking and messaging application built to give users a focused, structured space to connect, communicate in real time, and exchange important files and information.",
     problemStatement:
@@ -47,63 +52,29 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "3d-ulpin-vertical-property-mapping",
-    title: "3D ULPIN Generation and Vertical Property Mapping System",
-    shortDescription:
-      "A 3D property mapping system designed to visualize buildings, floors, and individual property units.",
-    category: "Geospatial & 3D Mapping",
-    status: "Featured Project",
-    techStack: ["Vite", "FastAPI", "Cesium", "PostgreSQL", "PostGIS"],
-    thumbnail: "/images/projects/ulpin-3d.svg",
-    thumbnailAlt: "Architectural preview of 3D ULPIN Generation and Vertical Property Mapping System",
-    githubUrl: process.env.NEXT_PUBLIC_ULPIN_GITHUB_URL?.trim() || null,
-    liveUrl: process.env.NEXT_PUBLIC_ULPIN_LIVE_URL?.trim() || null,
-    overview:
-      "A 3D geospatial property mapping system engineered to represent multi-story structures beyond flat 2D parcels—enabling visualization of buildings, individual floors, and distinct vertical property units.",
-    problemStatement:
-      "Traditional 2D land parcel systems struggle to accurately represent vertical real estate such as apartments, multi-floor commercial buildings, and stacked ownership units where multiple properties share the same ground footprint.",
-    proposedSolution:
-      "Built a 3D spatial mapping pipeline combining a Vite + Cesium interactive 3D viewport with a FastAPI service layer and PostgreSQL/PostGIS spatial database to model, query, and render vertical building units with Unique Land Parcel Identification Numbers (ULPIN).",
-    keyFeatures: [
-      "Interactive 3D visualization of buildings, floors, and unit boundaries using Cesium",
-      "Vertical property subdivision modeling to distinguish stacked units on a single footprint",
-      "ULPIN-linked spatial data retrieval served through FastAPI endpoints",
-      "Spatial indexing and 3D/2D geometry queries backed by PostgreSQL and PostGIS",
-      "Fast frontend build and rendering workflow powered by Vite",
-    ],
-    architectureOverview: [
-      "Visualization Client: Vite frontend integrating Cesium to render 3D building volumes, floor levels, and selectable property units.",
-      "Backend Service: FastAPI exposing structured geospatial endpoints for unit lookup, ULPIN generation workflows, and attribute inspection.",
-      "Spatial Database: PostgreSQL with PostGIS storing parcel footprints, elevation/floor metadata, and unit geometries.",
-    ],
-    screenshots: [
-      {
-        src: "/images/projects/ulpin-3d.svg",
-        alt: "3D ULPIN building, floor, and unit visualization diagram",
-        caption: "Vertical property stratification and 3D Cesium spatial query overview.",
-      },
-    ],
-  },
-  {
     slug: "expenseflow",
     title: "ExpenseFlow",
     shortDescription:
       "A personal finance and expense management application.",
     category: "Personal Finance Application",
-    status: "Details Pending",
+    status: "Featured Project",
     techStack: [],
     techPendingNote:
-      "Detailed technology stack, implemented feature list, and repository links will be added once finalized.",
+      "Explore the live application and GitHub repository for full implementation details.",
     thumbnail: "/images/projects/expenseflow.svg",
     thumbnailAlt: "ExpenseFlow personal finance and expense management preview",
-    githubUrl: process.env.NEXT_PUBLIC_EXPENSEFLOW_GITHUB_URL?.trim() || null,
-    liveUrl: process.env.NEXT_PUBLIC_EXPENSEFLOW_LIVE_URL?.trim() || null,
+    githubUrl:
+      process.env.NEXT_PUBLIC_EXPENSEFLOW_GITHUB_URL?.trim() ||
+      "https://github.com/madhusudan4321/ExpenseFLow",
+    liveUrl:
+      process.env.NEXT_PUBLIC_EXPENSEFLOW_LIVE_URL?.trim() ||
+      "https://expense-f-low.vercel.app/login",
     overview:
       "ExpenseFlow is a personal finance and expense management application focused on helping individuals track spending and organize financial records cleanly.",
     problemStatement:
       "Keeping track of day-to-day personal expenses across categories requires a straightforward interface without cluttered workflows.",
     proposedSolution:
-      "Structured as a dedicated personal finance and expense management application. Specific implementation details and finalized technical specifications will be documented here once confirmed.",
+      "Structured as a dedicated personal finance and expense management application with a live deployment and source repository available below.",
     keyFeatures: [],
     architectureOverview: [],
     screenshots: [

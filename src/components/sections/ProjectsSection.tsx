@@ -11,11 +11,11 @@ export function ProjectsSection() {
           <SectionHeader
             eyebrow="Featured Projects"
             title="Selected software engineering work"
-            description="Systems and applications built across full-stack web development, real-time communication, and 3D geospatial mapping."
+            description="Applications built across full-stack web development, real-time communication, and personal finance management."
             as="h1"
           />
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
             {projects.map((project) => (
               <StaggerItem key={project.slug}>
                 <ProjectCard project={project} />
