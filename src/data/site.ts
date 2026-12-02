@@ -1,8 +1,13 @@
 import type { SiteConfig } from "@/types/portfolio";
 
-const envGithub = process.env.NEXT_PUBLIC_GITHUB_URL?.trim() || null;
-const envLinkedin = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || null;
-const envEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || null;
+const envGithub =
+  process.env.NEXT_PUBLIC_GITHUB_URL?.trim() ||
+  "https://github.com/madhusudan4321";
+const envLinkedin =
+  process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() ||
+  "https://www.linkedin.com/in/madhusudan2792/";
+const envEmail =
+  process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "smokewraithh@gmail.com";
 const envSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://smokewraith.dev";
 
