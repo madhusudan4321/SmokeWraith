@@ -8,6 +8,7 @@ import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { BrandMark } from "@/components/common/BrandMark";
 import {
   Sheet,
   SheetClose,
@@ -49,12 +50,9 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 text-base font-semibold tracking-tight text-foreground"
+          className="group inline-flex items-center"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border-strong bg-surface-elevated font-mono text-[11px] font-semibold tracking-tight text-accent-blue transition-colors group-hover:border-primary">
-            SW
-          </span>
-          <span>{siteConfig.name}</span>
+          <BrandMark />
         </Link>
 
         <nav
@@ -105,11 +103,8 @@ export function Navbar() {
             </SheetTrigger>
             <SheetContent>
               <SheetHeader className="border-b border-border pb-4">
-                <SheetTitle className="flex items-center gap-2.5">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border-strong bg-surface-elevated font-mono text-[10px] font-semibold tracking-tight text-accent-blue">
-                    SW
-                  </span>
-                  {siteConfig.name}
+                <SheetTitle className="flex items-center">
+                  <BrandMark />
                 </SheetTitle>
               </SheetHeader>
               <nav

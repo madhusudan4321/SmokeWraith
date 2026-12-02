@@ -559,6 +559,32 @@ html[data-scrolled="true"] .floating-top-btn {
   animation: emberPulse 2.6s ease-in-out infinite;
 }
 
+@keyframes flameFlicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(-2deg);
+    opacity: 0.92;
+  }
+  25% {
+    transform: scale(1.08, 1.14) rotate(3deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.94, 0.9) rotate(-4deg);
+    opacity: 0.85;
+  }
+  75% {
+    transform: scale(1.06, 1.1) rotate(2deg);
+    opacity: 0.98;
+  }
+}
+
+.animate-flame-flicker {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flameFlicker 1.4s ease-in-out infinite;
+}
+
 .animate-lens-glint {
   animation: lensGlint 6.5s var(--ease-out) infinite;
 }

@@ -68,7 +68,7 @@ export const projects: Project[] = [
       "https://github.com/madhusudan4321/ExpenseFLow",
     liveUrl:
       process.env.NEXT_PUBLIC_EXPENSEFLOW_LIVE_URL?.trim() ||
-      "https://expense-f-low.vercel.app/login",
+      "https://expense-f-low.vercel.app/",
     overview:
       "ExpenseFlow is a personal finance and expense management application focused on helping individuals track spending and organize financial records cleanly.",
     problemStatement:
