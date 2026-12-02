@@ -2,6 +2,7 @@ import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { SocialIcon } from "@/components/common/SocialLinksBar";
 import { BackToTopButton } from "@/components/layout/BackToTopButton";
+import { BrandMark } from "@/components/common/BrandMark";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,12 +14,9 @@ export function Footer() {
           <div className="space-y-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-base font-semibold tracking-tight text-foreground"
+              className="group inline-flex items-center"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-border-strong bg-surface-elevated font-mono text-[10px] font-semibold tracking-tight text-accent-blue">
-                SW
-              </span>
-              <span>{siteConfig.name}</span>
+              <BrandMark />
             </Link>
             <p className="text-sm text-muted-foreground">{siteConfig.tagline}</p>
           </div>
