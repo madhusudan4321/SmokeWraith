@@ -97,6 +97,20 @@ export function MotionEngine() {
     );
     if (elements.length === 0) return;
 
+    const revealVisible = (
+      observer: IntersectionObserver,
+      targets: HTMLElement[]
+    ) => {
+      for (const el of targets) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.98 && rect.bottom > 0) {
+          el.dataset.visible = "true";
+        } else {
+          observer.observe(el);
+        }
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -106,17 +120,17 @@ export function MotionEngine() {
           }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -5% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -3% 0px" }
     );
 
+    revealVisible(observer, elements);
+
     const frame = requestAnimationFrame(() => {
-      for (const el of elements) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.95 && rect.bottom > 0) {
-          el.dataset.visible = "true";
-        } else {
-          observer.observe(el);
-        }
+      const remaining = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-visible])")
+      );
+      if (remaining.length > 0) {
+        revealVisible(observer, remaining);
       }
     });
 
@@ -124,6 +138,19 @@ export function MotionEngine() {
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
+  }, [pathname]);
+
+  // Reset cursor state cleanly after route transitions
+  React.useEffect(() => {
+    const cursorEl = cursorRef.current;
+    const labelEl = labelRef.current;
+    if (cursorEl) {
+      cursorEl.dataset.state = "idle";
+      cursorEl.dataset.pressed = "false";
+    }
+    if (labelEl) {
+      labelEl.textContent = "";
+    }
   }, [pathname]);
 
   // Pointer engine: spotlight cards, magnetic buttons, and custom cursor (fine-pointer only)
@@ -148,12 +175,14 @@ export function MotionEngine() {
     let targetY = -100;
     let followX = -100;
     let followY = -100;
+    let lastFrameTime = 0;
     let cursorRaf = 0;
-    let currentCursorKey = "";
 
     let pointerRaf = 0;
     let lastEvent: PointerEvent | null = null;
     let activeMagnetic: HTMLElement | null = null;
+
+    const FOLLOW_SPEED = 26;
 
     const resetMagnetic = (el: HTMLElement) => {
       el.style.setProperty("--tx", "0px");
@@ -162,31 +191,43 @@ export function MotionEngine() {
 
     const setCursorState = (state: string, label: string) => {
       if (!cursorEl || !labelEl) return;
-      const key = `${state}|${label}`;
-      if (key === currentCursorKey) return;
-      currentCursorKey = key;
+      if (cursorEl.dataset.state === state && labelEl.textContent === label) {
+        return;
+      }
       cursorEl.dataset.state = state;
       labelEl.textContent = label;
     };
 
-    const tickCursor = () => {
-      if (!followerEl || !dotWrapEl) {
+    const applyDotTransform = (x: number, y: number) => {
+      if (!dotWrapEl) return;
+      dotWrapEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+
+    const applyFollowerTransform = (x: number, y: number) => {
+      if (!followerEl) return;
+      followerEl.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+    };
+
+    const tickFollower = (now: number) => {
+      const dt = Math.min(Math.max((now - lastFrameTime) / 1000, 0.001), 0.035);
+      lastFrameTime = now;
+
+      const alpha = 1 - Math.exp(-FOLLOW_SPEED * dt);
+      const dx = targetX - followX;
+      const dy = targetY - followY;
+
+      if (Math.abs(dx) < 0.08 && Math.abs(dy) < 0.08) {
+        followX = targetX;
+        followY = targetY;
+        applyFollowerTransform(followX, followY);
         cursorRaf = 0;
         return;
       }
-      followX += (targetX - followX) * 0.18;
-      followY += (targetY - followY) * 0.18;
-      followerEl.style.transform = `translate3d(${followX}px, ${followY}px, 0)`;
-      dotWrapEl.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
 
-      if (
-        Math.abs(targetX - followX) > 0.1 ||
-        Math.abs(targetY - followY) > 0.1
-      ) {
-        cursorRaf = requestAnimationFrame(tickCursor);
-      } else {
-        cursorRaf = 0;
-      }
+      followX += dx * alpha;
+      followY += dy * alpha;
+      applyFollowerTransform(followX, followY);
+      cursorRaf = requestAnimationFrame(tickFollower);
     };
 
     const processPointer = () => {
@@ -194,6 +235,26 @@ export function MotionEngine() {
       const e = lastEvent;
       const target = e?.target instanceof Element ? e.target : null;
       if (!e || !target) return;
+
+      const interactive =
+        target.closest<HTMLElement>("[data-cursor]") ??
+        target.closest<HTMLElement>(
+          "a, button, [role='button'], summary, label, select, input, textarea"
+        ) ??
+        null;
+
+      if (!interactive) {
+        setCursorState("idle", "");
+      } else if (interactive.dataset.cursor) {
+        setCursorState(
+          interactive.dataset.cursor,
+          interactive.dataset.cursorLabel ?? interactive.dataset.cursor
+        );
+      } else if (interactive.matches("input, textarea, select")) {
+        setCursorState("text", "");
+      } else {
+        setCursorState("link", "");
+      }
 
       const spotlightEl = target.closest<HTMLElement>("[data-spotlight]");
       if (spotlightEl) {
@@ -220,39 +281,28 @@ export function MotionEngine() {
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return;
 
+      const wasVisible = cursorEl?.dataset.visible === "true";
+      targetX = e.clientX;
+      targetY = e.clientY;
+
       if (!cursorActive) {
         cursorActive = true;
         document.documentElement.classList.add("has-custom-cursor");
       }
 
-      targetX = e.clientX;
-      targetY = e.clientY;
       if (cursorEl) {
         cursorEl.dataset.visible = "true";
       }
-      if (!cursorRaf) {
-        cursorRaf = requestAnimationFrame(tickCursor);
-      }
 
-      const targetEl = e.target instanceof Element ? e.target : null;
-      const interactive =
-        targetEl?.closest<HTMLElement>("[data-cursor]") ??
-        targetEl?.closest<HTMLElement>(
-          "a, button, [role='button'], summary, label, select, input, textarea"
-        ) ??
-        null;
+      applyDotTransform(targetX, targetY);
 
-      if (!interactive) {
-        setCursorState("idle", "");
-      } else if (interactive.dataset.cursor) {
-        setCursorState(
-          interactive.dataset.cursor,
-          interactive.dataset.cursorLabel ?? interactive.dataset.cursor
-        );
-      } else if (interactive.matches("input, textarea, select")) {
-        setCursorState("text", "");
-      } else {
-        setCursorState("link", "");
+      if (!wasVisible) {
+        followX = targetX;
+        followY = targetY;
+        applyFollowerTransform(followX, followY);
+      } else if (!cursorRaf) {
+        lastFrameTime = performance.now();
+        cursorRaf = requestAnimationFrame(tickFollower);
       }
 
       lastEvent = e;
@@ -386,9 +436,8 @@ export function MotionEngine() {
         data-pressed="false"
       >
         <div ref={followerRef} className="custom-cursor-follower">
-          <div className="custom-cursor-ring">
-            <span ref={labelRef} className="custom-cursor-label" />
-          </div>
+          <div className="custom-cursor-ring" />
+          <span ref={labelRef} className="custom-cursor-label" />
         </div>
         <div ref={dotWrapRef} className="custom-cursor-dot-wrap">
           <div className="custom-cursor-dot" />

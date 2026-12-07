@@ -27,7 +27,7 @@ export function HeroSection() {
             <StaggerItem>
               <div className="space-y-4">
                 <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
-                  <SplitText text="Hi, I'm SMOKEWRAITH." delaySeconds={0.05} />
+                  <SplitText text="Hi, I'm SMOKEWRAITH." delaySeconds={0.03} immediate />
                 </h1>
                 <p className="font-mono text-sm font-medium uppercase tracking-[0.18em] text-slate-300 sm:text-base">
                   Silent as Smoke. Invisible as Death

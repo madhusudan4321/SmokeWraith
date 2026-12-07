@@ -140,31 +140,31 @@ html.lenis body {
 html[data-motion="ok"] [data-reveal] {
   opacity: 0;
   transition:
-    opacity 0.9s var(--ease-out),
-    transform 0.9s var(--ease-out),
-    filter 0.9s var(--ease-out),
-    clip-path 1.1s var(--ease-out);
+    opacity 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out),
+    filter 0.45s var(--ease-out),
+    clip-path 0.55s var(--ease-out);
   transition-delay: var(--reveal-delay, 0s);
   will-change: opacity, transform;
 }
 
 html[data-motion="ok"] [data-reveal="up"] {
-  transform: translateY(32px);
+  transform: translate3d(0, 14px, 0);
 }
 
 html[data-motion="ok"] [data-reveal="scale"] {
-  transform: scale(0.94) translateY(16px);
+  transform: scale(0.97) translate3d(0, 10px, 0);
 }
 
 html[data-motion="ok"] [data-reveal="blur"] {
-  filter: blur(10px);
-  transform: translateY(20px);
+  filter: blur(4px);
+  transform: translate3d(0, 12px, 0);
 }
 
 html[data-motion="ok"] [data-reveal="clip"] {
   opacity: 1;
   clip-path: inset(0 0 100% round 14px);
-  transform: translateY(24px);
+  transform: translate3d(0, 12px, 0);
 }
 
 html[data-motion="ok"] [data-reveal="split"] {
@@ -175,10 +175,8 @@ html[data-motion="ok"] [data-reveal="split"] {
 }
 
 html[data-motion="ok"] [data-reveal="split"] [data-split-inner] {
-  transform-origin: 0 100%;
-  transform: translateY(118%) rotate(3deg);
-  transition: transform 1.05s var(--ease-out);
-  transition-delay: calc(var(--reveal-delay, 0s) + var(--i, 0) * 42ms);
+  opacity: 0;
+  transform: translate3d(0, 75%, 0);
 }
 
 html[data-motion="ok"] [data-reveal][data-visible="true"] {
@@ -193,7 +191,7 @@ html[data-motion="ok"] [data-reveal="clip"][data-visible="true"] {
 }
 
 html[data-motion="ok"] [data-reveal="split"][data-visible="true"] [data-split-inner] {
-  transform: none;
+  animation: splitWordIn 0.44s var(--ease-out) calc(var(--reveal-delay, 0s) + var(--i, 0) * 22ms) both;
 }
 
 /* Eyebrow animated accent line */
@@ -293,16 +291,13 @@ html.has-custom-cursor select {
 
 .custom-cursor {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0;
-  mix-blend-mode: difference;
-  transition: opacity 0.3s var(--ease-out);
-}
-
-.custom-cursor[data-visible="true"] {
-  opacity: 1;
 }
 
 .custom-cursor-follower,
@@ -310,27 +305,34 @@ html.has-custom-cursor select {
   position: fixed;
   top: 0;
   left: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  mix-blend-mode: difference;
   will-change: transform;
+  opacity: 0;
+  transition: opacity 0.18s var(--ease-out);
+}
+
+.custom-cursor[data-visible="true"] .custom-cursor-follower,
+.custom-cursor[data-visible="true"] .custom-cursor-dot-wrap {
+  opacity: 1;
 }
 
 .custom-cursor-ring {
   position: absolute;
   top: 0;
   left: 0;
-  display: grid;
-  place-items: center;
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 9999px;
-  border: 1.5px solid rgba(248, 250, 252, 0.85);
-  transform: translate(-50%, -50%) scale(1);
+  border: 1.5px solid rgba(248, 250, 252, 0.88);
+  transform: translate3d(-50%, -50%, 0) scale(1);
   transition:
-    width 0.4s var(--ease-out),
-    height 0.4s var(--ease-out),
-    background-color 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out),
-    opacity 0.25s var(--ease-out),
-    transform 0.3s var(--ease-spring);
+    transform 0.22s var(--ease-out),
+    background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    opacity 0.2s var(--ease-out);
 }
 
 .custom-cursor-dot {
@@ -341,39 +343,41 @@ html.has-custom-cursor select {
   height: 0.35rem;
   border-radius: 9999px;
   background-color: #f8fafc;
-  transform: translate(-50%, -50%);
+  transform: translate3d(-50%, -50%, 0) scale(1);
   transition:
-    transform 0.3s var(--ease-spring),
-    opacity 0.25s var(--ease-out);
+    transform 0.2s var(--ease-out),
+    opacity 0.2s var(--ease-out);
 }
 
 .custom-cursor-label {
+  position: absolute;
+  top: 0;
+  left: 0;
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #060b17;
+  white-space: nowrap;
   opacity: 0;
-  transform: scale(0.6);
+  transform: translate3d(-50%, -50%, 0) scale(0.8);
   transition:
-    opacity 0.25s var(--ease-out),
-    transform 0.35s var(--ease-spring);
+    opacity 0.18s var(--ease-out),
+    transform 0.22s var(--ease-out);
 }
 
 .custom-cursor[data-state="link"] .custom-cursor-ring {
-  width: 3.25rem;
-  height: 3.25rem;
-  background-color: rgba(248, 250, 252, 0.16);
+  transform: translate3d(-50%, -50%, 0) scale(1.38);
+  background-color: rgba(248, 250, 252, 0.14);
 }
 
 .custom-cursor[data-state="link"] .custom-cursor-dot {
-  transform: translate(-50%, -50%) scale(0.5);
+  transform: translate3d(-50%, -50%, 0) scale(0.65);
 }
 
 .custom-cursor[data-state="view"] .custom-cursor-ring {
-  width: 4.5rem;
-  height: 4.5rem;
+  transform: translate3d(-50%, -50%, 0) scale(1.9);
   background-color: #f8fafc;
   border-color: #f8fafc;
 }
@@ -384,7 +388,7 @@ html.has-custom-cursor select {
 
 .custom-cursor[data-state="view"] .custom-cursor-label {
   opacity: 1;
-  transform: none;
+  transform: translate3d(-50%, -50%, 0) scale(1);
 }
 
 .custom-cursor[data-state="text"] .custom-cursor-ring,
@@ -393,12 +397,21 @@ html.has-custom-cursor select {
 }
 
 .custom-cursor[data-pressed="true"] .custom-cursor-ring {
-  transform: translate(-50%, -50%) scale(0.84);
+  transform: translate3d(-50%, -50%, 0) scale(0.85);
+}
+
+.custom-cursor[data-state="link"][data-pressed="true"] .custom-cursor-ring {
+  transform: translate3d(-50%, -50%, 0) scale(1.22);
+}
+
+.custom-cursor[data-state="view"][data-pressed="true"] .custom-cursor-ring {
+  transform: translate3d(-50%, -50%, 0) scale(1.7);
 }
 
 .custom-cursor-burst {
   position: fixed;
   inset: 0;
+  pointer-events: none;
 }
 
 .custom-cursor-particle {
@@ -436,6 +449,17 @@ html[data-scrolled="true"] .floating-top-btn {
 }
 
 /* Subtle keyframes */
+@keyframes splitWordIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 75%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes lineGrow {
   from {
     transform: scaleX(0);

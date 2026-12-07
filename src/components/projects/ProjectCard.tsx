@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, CheckCircle2, ExternalLink, Sparkles } from "lucide-react";
 import type { Project } from "@/types/portfolio";
 import { GitHubIcon } from "@/components/common/BrandIcons";
+import { ProjectPreview } from "@/components/projects/ProjectPreview";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,7 +18,18 @@ interface ProjectCardProps {
   project: Project;
 }
 
+const fallbackFocusTags: Record<string, string[]> = {
+  expenseflow: [
+    "Expense Tracking",
+    "Personal Finance",
+    "Record Organization",
+    "Live Web App",
+  ],
+};
+
 export function ProjectCard({ project }: ProjectCardProps) {
+  const focusTags = fallbackFocusTags[project.slug] ?? [];
+
   return (
     <Card
       spotlight
@@ -27,12 +38,9 @@ export function ProjectCard({ project }: ProjectCardProps) {
       className="group flex h-full flex-col overflow-hidden"
     >
       <div className="relative aspect-16/9 w-full overflow-hidden border-b border-border bg-background">
-        <Image
-          src={project.thumbnail}
-          alt={project.thumbnailAlt}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+        <ProjectPreview
+          project={project}
+          className="transition-transform duration-300 group-hover:scale-[1.015]"
         />
       </div>
 
@@ -49,7 +57,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <CardDescription>{project.shortDescription}</CardDescription>
       </CardHeader>
 
-      <CardContent className="flex-1">
+      <CardContent className="flex flex-1 flex-col justify-between gap-4">
         {project.techStack.length > 0 ? (
           <div className="flex flex-wrap gap-1.5">
             {project.techStack.map((tech) => (
@@ -58,11 +66,48 @@ export function ProjectCard({ project }: ProjectCardProps) {
               </Badge>
             ))}
           </div>
+        ) : focusTags.length > 0 ? (
+          <div className="flex flex-wrap gap-1.5">
+            {focusTags.map((tag) => (
+              <Badge key={tag} variant="secondary">
+                {tag}
+              </Badge>
+            ))}
+          </div>
         ) : (
           <p className="rounded-lg border border-dashed border-border bg-background/50 px-3 py-2 text-xs text-muted-foreground">
             {project.techPendingNote ??
               "Technology stack details will be added once finalized."}
           </p>
+        )}
+
+        {project.keyFeatures.length > 0 ? (
+          <ul className="space-y-1.5 rounded-lg border border-border/70 bg-background/40 px-3 py-2.5 text-xs text-muted-foreground">
+            {project.keyFeatures.slice(0, 2).map((feature) => (
+              <li key={feature} className="flex items-start gap-2">
+                <CheckCircle2
+                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-blue"
+                  aria-hidden="true"
+                />
+                <span className="line-clamp-1">{feature}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-border/70 bg-background/40 px-3 py-2.5 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-2">
+              <Sparkles
+                className="h-3.5 w-3.5 shrink-0 text-accent-blue"
+                aria-hidden="true"
+              />
+              <span>Clean expense logging &amp; personal finance tracking</span>
+            </span>
+            {project.liveUrl ? (
+              <span className="shrink-0 font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+                Live
+              </span>
+            ) : null}
+          </div>
         )}
       </CardContent>
 

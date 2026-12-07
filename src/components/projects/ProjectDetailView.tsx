@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -15,6 +14,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { SplitText } from "@/components/motion/SplitText";
 import { Magnetic } from "@/components/motion/Magnetic";
+import { ProjectPreview } from "@/components/projects/ProjectPreview";
 
 interface ProjectDetailViewProps {
   project: Project;
@@ -40,7 +40,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
           </div>
 
           <h1 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            <SplitText text={project.title} />
+            <SplitText text={project.title} immediate />
           </h1>
 
           <p className="max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -233,13 +233,7 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                   className="overflow-hidden rounded-xl border border-border bg-surface"
                 >
                   <div className="relative aspect-16/9 w-full bg-background">
-                    <Image
-                      src={shot.src}
-                      alt={shot.alt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 960px"
-                      className="object-cover"
-                    />
+                    <ProjectPreview project={project} />
                   </div>
                   <figcaption className="border-t border-border px-4 py-3 text-xs text-muted-foreground">
                     {shot.caption}

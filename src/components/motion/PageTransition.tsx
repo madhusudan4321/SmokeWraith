@@ -1,19 +1,13 @@
 "use client";
 
 import * as React from "react";
-import { usePathname } from "next/navigation";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
   const prefersReducedMotion = useReducedMotion();
-
-  React.useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-  }, [pathname]);
 
   if (prefersReducedMotion) {
     return <div className="w-full">{children}</div>;
@@ -21,9 +15,9 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 25 }}
+      initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.48, ease: EASE_OUT }}
+      transition={{ duration: 0.26, ease: EASE_OUT }}
       className="w-full"
     >
       {children}
@@ -35,19 +29,19 @@ const staggerContainerVariants: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.06,
+      staggerChildren: 0.04,
+      delayChildren: 0.02,
     },
   },
 };
 
 const staggerItemVariants: Variants = {
-  hidden: { opacity: 0, y: 18 },
+  hidden: { opacity: 0, y: 10 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.45,
+      duration: 0.3,
       ease: EASE_OUT,
     },
   },
