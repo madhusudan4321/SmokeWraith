@@ -12,11 +12,11 @@ const envSiteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://smokewraith.dev";
 
 export const siteConfig: SiteConfig = {
-  name: "SMOKEWRAITH",
+  name: "<Madhusudan.dev/>",
   role: "Full-Stack Developer & Software Engineer",
   tagline: "Full-Stack Developer | Software Engineer | Problem Solver",
   description:
-    "Personal developer portfolio of SMOKEWRAITH — Computer Science Engineering student and Full-Stack Developer building scalable web applications, REST APIs, and database-backed software systems.",
+    "Personal developer portfolio of <Madhusudan.dev/> — Computer Science Engineering student and Full-Stack Developer building scalable web applications, REST APIs, and database-backed software systems.",
   url: envSiteUrl,
   email: envEmail,
   location: "India",

@@ -1,156 +1,237 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const smokeMotes = [
-  { cx: 82, cy: 175, r: 1.5, delay: 0, dur: 4.2, dx: -8 },
-  { cx: 88, cy: 160, r: 1.2, delay: 1.1, dur: 4.8, dx: 6 },
-  { cx: 76, cy: 142, r: 1.8, delay: 2.2, dur: 5.2, dx: -10 },
-  { cx: 84, cy: 122, r: 1.3, delay: 0.7, dur: 4.6, dx: 7 },
+const ambientParticles = [
+  { cx: 118, cy: 140, r: 2, delay: 0, dur: 4.8 },
+  { cx: 342, cy: 126, r: 1.8, delay: 1.2, dur: 5.2 },
+  { cx: 96, cy: 292, r: 1.6, delay: 2.1, dur: 5.6 },
+  { cx: 356, cy: 288, r: 2.1, delay: 0.6, dur: 4.9 },
+  { cx: 230, cy: 84, r: 1.5, delay: 1.8, dur: 5.4 },
+  { cx: 168, cy: 338, r: 1.7, delay: 2.9, dur: 5.1 },
 ];
 
 export function SmokeWraithVisual() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <aside
-      aria-label="SMOKEWRAITH portrait visual"
-      className="relative"
-    >
+    <aside aria-label="Madhusudan.dev animated visual" className="relative">
       <motion.div
         data-spotlight=""
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 22, scale: 0.97 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 20, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.7, ease: EASE_OUT }}
+        transition={{ duration: 0.65, ease: EASE_OUT }}
         className="relative overflow-hidden rounded-2xl border border-border bg-surface p-2.5 shadow-2xl sm:p-3"
       >
         <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-[#292C30] bg-[#141619]">
-          {/* Deep charcoal + subtle amber ambient lighting base */}
+          {/* Subtle charcoal depth + restrained amber ambient glow */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(circle_at_32%_46%,#2C251C_0%,#141619_55%,#0B0C0E_100%)]"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(214,166,93,0.12)_0%,rgba(168,121,69,0.04)_34%,#141619_68%,#0B0C0E_100%)]"
           />
 
-          {/* Portrait re-themed to refined charcoal monochrome with soft amber rim light */}
+          {/* Subtle architectural dot grid */}
           <div
-            className={
-              prefersReducedMotion
-                ? "relative h-full w-full"
-                : "animate-subtle-float relative h-full w-full"
-            }
-          >
-            <Image
-              src="/images/hero/smokewraith.jpg"
-              alt="SMOKEWRAITH side-profile portrait with glasses and rising smoke"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 460px"
-              className="object-cover opacity-95 mix-blend-multiply [filter:grayscale(0.92)_contrast(1.2)_brightness(0.95)]"
-            />
-            {/* Soft champagne rim-light accent layer */}
-            <Image
-              src="/images/hero/smokewraith.jpg"
-              alt=""
-              aria-hidden="true"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 460px"
-              className="pointer-events-none object-cover opacity-26 mix-blend-screen [filter:grayscale(0.9)_sepia(0.24)_contrast(1.32)_brightness(0.7)]"
-            />
-          </div>
+            aria-hidden="true"
+            className="absolute inset-0 opacity-25 [background-image:radial-gradient(rgba(242,240,235,0.22)_1px,transparent_1px)] [background-size:24px_24px]"
+          />
 
-          {/* Animated rising smoke & restrained champagne ember aligned to cigarette tip */}
+          {/* Orbital Geometric Core Animation */}
           <svg
             viewBox="0 0 460 460"
             fill="none"
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full"
+            className="relative h-full w-full"
           >
             <defs>
-              <linearGradient
-                id="sw-wisp"
-                x1="84"
-                y1="178"
-                x2="66"
-                y2="16"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop offset="0%" stopColor="#D6A65D" stopOpacity="0.72" />
-                <stop offset="48%" stopColor="#A3A6AA" stopOpacity="0.38" />
-                <stop offset="100%" stopColor="#F2F0EB" stopOpacity="0" />
-              </linearGradient>
-              <radialGradient id="sw-tip-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#F2DFBA" stopOpacity="0.95" />
-                <stop offset="50%" stopColor="#D6A65D" stopOpacity="0.52" />
-                <stop offset="100%" stopColor="#A87945" stopOpacity="0" />
+              <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#D6A65D" stopOpacity="0.28" />
+                <stop offset="55%" stopColor="#A87945" stopOpacity="0.08" />
+                <stop offset="100%" stopColor="#0B0C0E" stopOpacity="0" />
               </radialGradient>
+              <linearGradient id="ring-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#D6A65D" stopOpacity="0.7" />
+                <stop offset="50%" stopColor="#A87945" stopOpacity="0.2" />
+                <stop offset="100%" stopColor="#D6A65D" stopOpacity="0.55" />
+              </linearGradient>
+              <linearGradient id="ring-silver" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#F2F0EB" stopOpacity="0.32" />
+                <stop offset="50%" stopColor="#292C30" stopOpacity="0.2" />
+                <stop offset="100%" stopColor="#A3A6AA" stopOpacity="0.28" />
+              </linearGradient>
             </defs>
 
-            <g className={prefersReducedMotion ? undefined : "animate-smoke-sway"}>
-              <path
-                d="M84 176 C68 152, 98 128, 76 96 C58 70, 90 44, 68 12"
-                stroke="url(#sw-wisp)"
-                strokeWidth="2"
-                strokeLinecap="round"
-                className={prefersReducedMotion ? undefined : "animate-smoke-flow"}
-              />
-              <path
-                d="M85 176 C96 150, 62 126, 86 92 C104 66, 70 42, 84 10"
-                stroke="url(#sw-wisp)"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                className={
-                  prefersReducedMotion ? undefined : "animate-smoke-flow-slow"
-                }
-              />
-            </g>
-
-            {!prefersReducedMotion &&
-              smokeMotes.map((mote, i) => (
-                <motion.circle
-                  key={i}
-                  cx={mote.cx}
-                  cy={mote.cy}
-                  r={mote.r}
-                  fill="#D6A65D"
-                  initial={{ opacity: 0, y: 0, x: 0 }}
-                  animate={{
-                    opacity: [0, 0.7, 0.3, 0],
-                    y: [-4, -45, -90, -125],
-                    x: [0, mote.dx, -mote.dx * 0.5, mote.dx * 0.6],
-                  }}
-                  transition={{
-                    duration: mote.dur,
-                    delay: mote.delay,
-                    repeat: Infinity,
-                    ease: "easeOut",
-                  }}
-                />
-              ))}
-
-            <circle
-              cx="84"
-              cy="178"
-              r="7"
-              fill="url(#sw-tip-glow)"
-              className={prefersReducedMotion ? undefined : "animate-ember-pulse"}
+            {/* Ambient center glow */}
+            <motion.circle
+              cx="230"
+              cy="214"
+              r="116"
+              fill="url(#core-glow)"
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }
+              }
+              transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+              style={{ transformOrigin: "230px 214px" }}
             />
+
+            {/* Outer dashed hairline ring */}
+            <motion.g
+              animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+              transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+              style={{ transformOrigin: "230px 214px" }}
+            >
+              <circle
+                cx="230"
+                cy="214"
+                r="160"
+                stroke="url(#ring-silver)"
+                strokeWidth="1"
+                strokeDasharray="4 10"
+              />
+              <circle cx="230" cy="54" r="3.5" fill="#A3A6AA" opacity="0.6" />
+              <circle cx="390" cy="214" r="2.5" fill="#D6A65D" opacity="0.75" />
+            </motion.g>
+
+            {/* Primary champagne-gold orbital ring */}
+            <motion.g
+              animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+              transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+              style={{ transformOrigin: "230px 214px" }}
+            >
+              <circle
+                cx="230"
+                cy="214"
+                r="122"
+                stroke="url(#ring-gold)"
+                strokeWidth="1.25"
+                strokeDasharray="190 70 40 80"
+                strokeLinecap="round"
+              />
+              <circle cx="230" cy="92" r="5" fill="#D6A65D" />
+              <circle cx="230" cy="92" r="10" fill="#D6A65D" fillOpacity="0.18" />
+              <circle cx="230" cy="336" r="3.5" fill="#A87945" />
+            </motion.g>
+
+            {/* Inner tilted elliptical orbit */}
+            <motion.g
+              animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+              transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+              style={{ transformOrigin: "230px 214px" }}
+            >
+              <ellipse
+                cx="230"
+                cy="214"
+                rx="96"
+                ry="54"
+                transform="rotate(-28 230 214)"
+                stroke="#D6A65D"
+                strokeOpacity="0.38"
+                strokeWidth="1"
+              />
+              <ellipse
+                cx="230"
+                cy="214"
+                rx="96"
+                ry="54"
+                transform="rotate(32 230 214)"
+                stroke="#A3A6AA"
+                strokeOpacity="0.24"
+                strokeWidth="1"
+              />
+            </motion.g>
+
+            {/* Center diamond/rounded square medallion */}
+            <motion.g
+              animate={
+                prefersReducedMotion
+                  ? undefined
+                  : { y: [0, -5, 0] }
+              }
+              transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <rect
+                x="184"
+                y="168"
+                width="92"
+                height="92"
+                rx="22"
+                fill="#1B1E22"
+                fillOpacity="0.92"
+                stroke="#D6A65D"
+                strokeOpacity="0.45"
+                strokeWidth="1.25"
+              />
+              <rect
+                x="192"
+                y="176"
+                width="76"
+                height="76"
+                rx="16"
+                fill="#141619"
+                stroke="#292C30"
+                strokeWidth="1"
+              />
+              <text
+                x="230"
+                y="222"
+                textAnchor="middle"
+                fill="#F2F0EB"
+                fontFamily="ui-monospace, SFMono-Regular, monospace"
+                fontSize="24"
+                fontWeight="600"
+                letterSpacing="-0.03em"
+              >
+                <tspan fill="#A87945">&lt;</tspan>
+                <tspan fill="#D6A65D">/</tspan>
+                <tspan fill="#A87945">&gt;</tspan>
+              </text>
+            </motion.g>
+
+            {/* Soft floating ambient motes */}
+            {ambientParticles.map((p, i) => (
+              <motion.circle
+                key={i}
+                cx={p.cx}
+                cy={p.cy}
+                r={p.r}
+                fill={i % 2 === 0 ? "#D6A65D" : "#F2F0EB"}
+                initial={{ opacity: 0.15 }}
+                animate={
+                  prefersReducedMotion
+                    ? undefined
+                    : {
+                        opacity: [0.15, 0.72, 0.15],
+                        y: [0, -14, 0],
+                      }
+                }
+                transition={{
+                  duration: p.dur,
+                  delay: p.delay,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              />
+            ))}
           </svg>
 
-          {/* Edge vignette to blend seamlessly into dark-navy frame */}
+          {/* Subtle bottom vignette */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_54%,rgba(11,12,14,0.74)_100%),linear-gradient(to_top,rgba(11,12,14,0.9)_0%,transparent_26%)]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B0C0E]/90 to-transparent"
           />
 
           {/* Minimal label strip */}
           <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-lg border border-border/70 bg-background/75 px-3 py-2 backdrop-blur-md">
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-accent-blue">
-              SMOKEWRAITH
+            <span className="font-mono text-[11px] tracking-[0.04em] text-foreground">
+              <span className="text-bronze">&lt;</span>
+              Madhusudan
+              <span className="text-primary">.dev</span>
+              <span className="text-bronze">/&gt;</span>
             </span>
             <span className="font-mono text-[11px] text-muted-foreground">
               Full-Stack Engineer

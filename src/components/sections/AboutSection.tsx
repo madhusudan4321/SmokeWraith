@@ -43,7 +43,14 @@ export function AboutSection() {
             <StaggerItem>
               <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
                 <p>
-                  I&apos;m SMOKEWRAITH, a Computer Science Engineering student and
+                  I&apos;m{" "}
+                  <span className="font-mono text-foreground">
+                    <span className="text-bronze">&lt;</span>
+                    Madhusudan
+                    <span className="text-primary">.dev</span>
+                    <span className="text-bronze">/&gt;</span>
+                  </span>
+                  , a Computer Science Engineering student and
                   software developer focused on full-stack web development and
                   scalable application engineering.
                 </p>

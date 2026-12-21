@@ -12,13 +12,13 @@ interface BootLine {
 const BOOT_LINES: BootLine[] = [
   {
     id: "session",
-    output: "✦ smokewraith@wraith · x86_64 · utf-8 · tz asia/kolkata",
+    output: "✦ madhusudan@dev · x86_64 · utf-8 · tz asia/kolkata",
     tone: "meta",
   },
   {
     id: "whoami",
     cmd: "whoami",
-    output: "✓ smokewraith · full-stack developer & software engineer",
+    output: "✓ <Madhusudan.dev/> · full-stack developer & software engineer",
     tone: "ok",
   },
   {
@@ -251,9 +251,9 @@ function TerminalPanelContent({
             <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
           </div>
-          <span>smokewraith · portfolio</span>
+          <span>madhusudan.dev · portfolio</span>
         </div>
-        <span>smokewraith@wraith · zsh 5.9</span>
+        <span>madhusudan@dev · zsh 5.9</span>
       </div>
 
       {/* Main terminal log body */}
@@ -266,7 +266,7 @@ function TerminalPanelContent({
               transform: showTitle ? "translateY(0)" : "translateY(6px)",
             }}
           >
-            <span className="text-[#5eeaa0]">smokewraith@wraith</span>
+            <span className="text-[#5eeaa0]">madhusudan@dev</span>
             <span className="text-[#9aa39d]">:</span>
             <span className="text-[#7db8ff]">~/portfolio</span>
             <span className="text-[#9aa39d]"> $ boot --portfolio </span>
@@ -296,7 +296,7 @@ function TerminalPanelContent({
                 >
                   {line.cmd ? (
                     <div className="text-[12.5px] sm:text-[13px]">
-                      <span className="text-[#5eeaa0]">smokewraith@wraith</span>
+                      <span className="text-[#5eeaa0]">madhusudan@dev</span>
                       <span className="text-[#9aa39d]">:~ $ </span>
                       <span className="text-[#d2dad4]">{line.cmd}</span>
                     </div>
@@ -346,7 +346,9 @@ function TerminalPanelContent({
         className="intro-term-bottom"
         style={{ opacity: chromeVisible ? 0.48 : 0 }}
       >
-        <span>© SMOKEWRAITH · india</span>
+        <span>
+          © &lt;Madhusudan<span className="text-[#D6A65D]">.dev</span>/&gt; · india
+        </span>
         <span>zsh 5.9 · 80×24 · utf-8 · main*</span>
       </div>
     </div>

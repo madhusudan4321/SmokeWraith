@@ -4,7 +4,6 @@ import { siteConfig } from "@/data/site";
 import { Button } from "@/components/ui/button";
 import { SocialLinksBar } from "@/components/common/SocialLinksBar";
 import { StaggerGroup, StaggerItem } from "@/components/motion/PageTransition";
-import { SplitText } from "@/components/motion/SplitText";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { SmokeWraithVisual } from "@/components/sections/SmokeWraithVisual";
 
@@ -26,8 +25,13 @@ export function HeroSection() {
 
             <StaggerItem>
               <div className="space-y-4">
-                <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]">
-                  <SplitText text="Hi, I'm SMOKEWRAITH." delaySeconds={0.03} immediate />
+                <h1 className="text-4xl font-semibold tracking-tight text-foreground sm:text-5xl lg:text-[3.1rem] lg:leading-[1.12]">
+                  Hi, I&apos;m{" "}
+                  <span className="font-mono whitespace-nowrap">
+                    <span className="text-bronze">&lt;</span>
+                    <span>Madhusudan</span>
+                    <span className="text-bronze">/&gt;</span>
+                  </span>
                 </h1>
                 <p className="font-mono text-sm font-medium uppercase tracking-[0.18em] text-slate-300 sm:text-base">
                   Silent as Smoke. Invisible as Death
