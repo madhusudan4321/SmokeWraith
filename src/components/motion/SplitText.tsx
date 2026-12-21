@@ -30,7 +30,7 @@ export function SplitText({
         <span key={`${word}-${index}`} data-split-word>
           <span
             data-split-inner
-            style={{ "--i": index } as CSSProperties}
+            style={{ "--i": Math.min(index, 8) } as CSSProperties}
           >
             {word}
             {index < words.length - 1 ? "\u00A0" : ""}

@@ -28,14 +28,14 @@ export function SmokeWraithVisual() {
         transition={{ duration: 0.7, ease: EASE_OUT }}
         className="relative overflow-hidden rounded-2xl border border-border bg-surface p-2.5 shadow-2xl sm:p-3"
       >
-        <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-border/80 bg-[#0b1730]">
-          {/* Deep navy + blue atmospheric base for multiply color-grading */}
+        <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-[#292C30] bg-[#141619]">
+          {/* Deep charcoal + subtle amber ambient lighting base */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(circle_at_32%_46%,#274b8f_0%,#112244_52%,#060b17_100%)]"
+            className="absolute inset-0 bg-[radial-gradient(circle_at_32%_46%,#2C251C_0%,#141619_55%,#0B0C0E_100%)]"
           />
 
-          {/* Exact portrait re-themed to dark navy & cool electric-blue rim light */}
+          {/* Portrait re-themed to refined charcoal monochrome with soft amber rim light */}
           <div
             className={
               prefersReducedMotion
@@ -49,9 +49,9 @@ export function SmokeWraithVisual() {
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 460px"
-              className="object-cover opacity-95 mix-blend-multiply [filter:hue-rotate(196deg)_saturate(1.25)_contrast(1.14)_brightness(0.95)]"
+              className="object-cover opacity-95 mix-blend-multiply [filter:grayscale(0.92)_contrast(1.2)_brightness(0.95)]"
             />
-            {/* Cool blue rim-light accent layer */}
+            {/* Soft champagne rim-light accent layer */}
             <Image
               src="/images/hero/smokewraith.jpg"
               alt=""
@@ -59,11 +59,11 @@ export function SmokeWraithVisual() {
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 460px"
-              className="pointer-events-none object-cover opacity-35 mix-blend-screen [filter:hue-rotate(198deg)_saturate(1.6)_contrast(1.35)_brightness(0.68)]"
+              className="pointer-events-none object-cover opacity-26 mix-blend-screen [filter:grayscale(0.9)_sepia(0.24)_contrast(1.32)_brightness(0.7)]"
             />
           </div>
 
-          {/* Animated rising smoke & glowing ember aligned to cigarette tip */}
+          {/* Animated rising smoke & restrained champagne ember aligned to cigarette tip */}
           <svg
             viewBox="0 0 460 460"
             fill="none"
@@ -79,14 +79,14 @@ export function SmokeWraithVisual() {
                 y2="16"
                 gradientUnits="userSpaceOnUse"
               >
-                <stop offset="0%" stopColor="#93c5fd" stopOpacity="0.85" />
-                <stop offset="50%" stopColor="#60a5fa" stopOpacity="0.45" />
-                <stop offset="100%" stopColor="#e2e8f0" stopOpacity="0" />
+                <stop offset="0%" stopColor="#D6A65D" stopOpacity="0.72" />
+                <stop offset="48%" stopColor="#A3A6AA" stopOpacity="0.38" />
+                <stop offset="100%" stopColor="#F2F0EB" stopOpacity="0" />
               </linearGradient>
               <radialGradient id="sw-tip-glow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#bfdbfe" stopOpacity="0.95" />
-                <stop offset="50%" stopColor="#3b82f6" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#3b82f6" stopOpacity="0" />
+                <stop offset="0%" stopColor="#F2DFBA" stopOpacity="0.95" />
+                <stop offset="50%" stopColor="#D6A65D" stopOpacity="0.52" />
+                <stop offset="100%" stopColor="#A87945" stopOpacity="0" />
               </radialGradient>
             </defs>
 
@@ -116,7 +116,7 @@ export function SmokeWraithVisual() {
                   cx={mote.cx}
                   cy={mote.cy}
                   r={mote.r}
-                  fill="#93c5fd"
+                  fill="#D6A65D"
                   initial={{ opacity: 0, y: 0, x: 0 }}
                   animate={{
                     opacity: [0, 0.7, 0.3, 0],
@@ -144,7 +144,7 @@ export function SmokeWraithVisual() {
           {/* Edge vignette to blend seamlessly into dark-navy frame */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_54%,rgba(6,11,23,0.72)_100%),linear-gradient(to_top,rgba(6,11,23,0.88)_0%,transparent_26%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_54%,rgba(11,12,14,0.74)_100%),linear-gradient(to_top,rgba(11,12,14,0.9)_0%,transparent_26%)]"
           />
 
           {/* Minimal label strip */}

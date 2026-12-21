@@ -4,6 +4,7 @@ import "@fontsource-variable/geist-mono";
 import { siteConfig } from "@/data/site";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { IntroBootSequence } from "@/components/motion/IntroBootSequence";
 import { MotionEngine } from "@/components/motion/MotionEngine";
 import "./globals.css";
 
@@ -61,6 +62,7 @@ export default function RootLayout({
         />
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        <IntroBootSequence />
         <MotionEngine />
         <a
           href="#main-content"

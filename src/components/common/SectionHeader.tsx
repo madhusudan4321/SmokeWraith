@@ -22,19 +22,16 @@ export function SectionHeader({
   return (
     <div className={cn("max-w-2xl space-y-3", className)}>
       <StaggerItem>
-        <div
-          data-reveal="up"
-          className="inline-flex items-center gap-3"
-        >
-          <span className="eyebrow-line" aria-hidden="true" />
+        <div className="inline-flex items-center gap-3">
+          <span className="eyebrow-line eyebrow-line-animate" aria-hidden="true" />
           <p className="font-mono text-xs font-medium uppercase tracking-[0.18em] text-accent-blue">
             {eyebrow}
           </p>
         </div>
-        <HeadingTag className="mt-3 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-          <SplitText text={title} />
-        </HeadingTag>
       </StaggerItem>
+      <HeadingTag className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+        <SplitText text={title} immediate={as === "h1"} />
+      </HeadingTag>
       {description ? (
         <StaggerItem>
           <p className="text-base leading-relaxed text-muted-foreground">
