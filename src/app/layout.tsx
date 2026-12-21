@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "SMOKEWRAITH",
+    "Madhusudan.dev",
+    "Madhusudan",
     "Full-Stack Developer",
     "Software Engineer",
     "Next.js",
