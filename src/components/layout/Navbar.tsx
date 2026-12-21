@@ -69,7 +69,7 @@ export function Navbar() {
                 className={cn(
                   "rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
                   isActive
-                    ? "bg-surface-elevated text-foreground"
+                    ? "bg-surface-elevated text-primary ring-1 ring-inset ring-primary/25"
                     : "text-muted-foreground hover:bg-surface/80 hover:text-foreground"
                 )}
               >
@@ -121,7 +121,7 @@ export function Navbar() {
                         className={cn(
                           "rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors",
                           isActive
-                            ? "border border-border bg-surface-elevated text-foreground"
+                            ? "border border-primary/30 bg-surface-elevated text-primary"
                             : "text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground"
                         )}
                       >

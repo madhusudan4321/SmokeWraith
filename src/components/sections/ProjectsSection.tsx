@@ -14,7 +14,6 @@ import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { GitHubIcon } from "@/components/common/BrandIcons";
-import { SectionHeader } from "@/components/common/SectionHeader";
 import { StaggerGroup, StaggerItem } from "@/components/motion/PageTransition";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { Badge } from "@/components/ui/badge";
@@ -39,12 +38,34 @@ export function ProjectsSection() {
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <StaggerGroup>
-          <SectionHeader
-            eyebrow="Featured Projects"
-            title="Selected software engineering work"
-            description="Applications built across full-stack web development, real-time communication, and personal finance management."
-            as="h1"
-          />
+          {/* Editorial Header echoing 0xna.is-a.dev */}
+          <StaggerItem>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                  <h1 className="font-[family-name:var(--font-editorial)] text-2xl font-normal tracking-tight text-zinc-100 sm:text-3xl">
+                    Selected Work.
+                  </h1>
+                  <span className="text-base font-normal text-zinc-500 sm:text-lg">
+                    Built to Ship.
+                  </span>
+                </div>
+                <div className="mx-4 hidden h-[1px] flex-1 bg-gradient-to-r from-transparent via-white/10 to-transparent sm:block" />
+                <Link
+                  href="/contact"
+                  className="inline-flex shrink-0 items-center gap-1 text-xs text-zinc-400 transition-colors hover:text-zinc-200 sm:text-sm"
+                >
+                  <span>Let&apos;s Collaborate</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Applications built across full-stack web development, real-time
+                communication, and personal finance management. Click any tech
+                pill on a card to expand it.
+              </p>
+            </div>
+          </StaggerItem>
 
           {/* Interactive Filter & Live Project Metrics Strip */}
           <StaggerItem>

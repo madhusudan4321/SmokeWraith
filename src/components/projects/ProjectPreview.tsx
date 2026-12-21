@@ -21,17 +21,17 @@ interface ProjectPreviewProps {
 
 function SyncSpherePreview() {
   return (
-    <div className="flex h-full w-full select-none flex-col bg-[#070d1c] p-2.5 sm:p-3.5 text-[10px] leading-tight text-slate-300">
-      <div className="flex h-full flex-col overflow-hidden rounded-xl border border-[#1e2e4f] bg-[#0b1324] shadow-inner">
+    <div className="flex h-full w-full select-none flex-col bg-[#0B0C0E] text-[10px] leading-tight text-[#A3A6AA]">
+      <div className="flex h-full flex-col overflow-hidden bg-[#141619]">
         {/* Window top bar */}
-        <div className="flex items-center justify-between border-b border-[#1a2744] bg-[#0f1a31] px-3 py-1.5 sm:py-2">
+        <div className="flex items-center justify-between border-b border-[#292C30] bg-[#1B1E22] px-3 py-2">
           <div className="flex items-center gap-2 min-w-0">
             <div className="flex items-center gap-1" aria-hidden="true">
-              <span className="h-2 w-2 rounded-full bg-[#273a63]" />
-              <span className="h-2 w-2 rounded-full bg-[#273a63]" />
-              <span className="h-2 w-2 rounded-full bg-primary" />
+              <span className="h-2 w-2 rounded-full bg-[#292C30]" />
+              <span className="h-2 w-2 rounded-full bg-[#292C30]" />
+              <span className="h-2 w-2 rounded-full bg-[#D6A65D]" />
             </div>
-            <span className="truncate font-mono text-[9px] sm:text-[10px] text-slate-400">
+            <span className="truncate font-mono text-[9px] sm:text-[10px] text-[#A3A6AA]">
               SyncSphere · Realtime Workspace
             </span>
           </div>
@@ -44,41 +44,41 @@ function SyncSpherePreview() {
         {/* Workspace body */}
         <div className="grid flex-1 grid-cols-12 overflow-hidden">
           {/* Channels & peers sidebar */}
-          <div className="col-span-4 hidden flex-col justify-between border-r border-[#1a2744] bg-[#091020] p-2 sm:flex">
+          <div className="col-span-4 hidden flex-col justify-between border-r border-[#292C30] bg-[#101215] p-2 sm:flex">
             <div className="space-y-1.5">
-              <p className="px-1.5 font-mono text-[8px] uppercase tracking-wider text-slate-500">
+              <p className="px-1.5 font-mono text-[8px] uppercase tracking-wider text-[#A3A6AA]/70">
                 Spaces
               </p>
               <div className="space-y-1">
-                <div className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[9px] text-slate-400">
-                  <Hash className="h-2.5 w-2.5 text-slate-500" />
+                <div className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[9px] text-[#A3A6AA]">
+                  <Hash className="h-2.5 w-2.5 text-[#A3A6AA]/70" />
                   <span>general</span>
                 </div>
-                <div className="flex items-center justify-between rounded-md border border-primary/40 bg-primary/15 px-1.5 py-1 text-[9px] font-medium text-blue-200">
+                <div className="flex items-center justify-between rounded-md border border-[#D6A65D]/35 bg-[#D6A65D]/10 px-1.5 py-1 text-[9px] font-medium text-[#F2F0EB]">
                   <span className="flex items-center gap-1.5 truncate">
-                    <Hash className="h-2.5 w-2.5 text-accent-blue shrink-0" />
+                    <Hash className="h-2.5 w-2.5 text-[#D6A65D] shrink-0" />
                     <span className="truncate">core-files</span>
                   </span>
-                  <span className="rounded-full bg-primary px-1 text-[8px] font-semibold text-white">
+                  <span className="rounded-full bg-[#D6A65D] px-1 text-[8px] font-semibold text-[#0B0C0E]">
                     3
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[9px] text-slate-400">
-                  <Hash className="h-2.5 w-2.5 text-slate-500" />
+                <div className="flex items-center gap-1.5 rounded-md px-1.5 py-1 text-[9px] text-[#A3A6AA]">
+                  <Hash className="h-2.5 w-2.5 text-[#A3A6AA]/70" />
                   <span>dev-sync</span>
                 </div>
               </div>
             </div>
 
-            <div className="space-y-1 border-t border-[#1a2744] pt-2">
-              <p className="px-1 font-mono text-[8px] uppercase tracking-wider text-slate-500">
+            <div className="space-y-1 border-t border-[#292C30] pt-2">
+              <p className="px-1 font-mono text-[8px] uppercase tracking-wider text-[#A3A6AA]/70">
                 Online
               </p>
-              <div className="flex items-center gap-1.5 px-1 text-[9px] text-slate-300">
+              <div className="flex items-center gap-1.5 px-1 text-[9px] text-[#F2F0EB]">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 <span>Aarav</span>
               </div>
-              <div className="flex items-center gap-1.5 px-1 text-[9px] text-slate-300">
+              <div className="flex items-center gap-1.5 px-1 text-[9px] text-[#F2F0EB]">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 <span>Meera</span>
               </div>
@@ -86,58 +86,58 @@ function SyncSpherePreview() {
           </div>
 
           {/* Chat & file exchange stream */}
-          <div className="col-span-12 flex flex-col justify-between bg-[#0b1324] p-2 sm:col-span-8 sm:p-2.5">
+          <div className="col-span-12 flex flex-col justify-between bg-[#141619] p-2 sm:col-span-8 sm:p-2.5">
             <div className="space-y-1.5 sm:space-y-2">
               {/* Incoming message */}
-              <div className="max-w-[84%] rounded-lg border border-[#243459] bg-[#13203b] px-2.5 py-1.5">
-                <div className="mb-0.5 flex items-center justify-between gap-2 text-[8px] text-slate-400">
-                  <span className="font-semibold text-blue-300">Aarav</span>
+              <div className="max-w-[84%] rounded-lg border border-[#292C30] bg-[#1B1E22] px-2.5 py-1.5">
+                <div className="mb-0.5 flex items-center justify-between gap-2 text-[8px] text-[#A3A6AA]">
+                  <span className="font-semibold text-[#D6A65D]">Aarav</span>
                   <span className="font-mono">10:42</span>
                 </div>
-                <p className="text-[9px] text-slate-200">
+                <p className="text-[9px] text-[#F2F0EB]">
                   Uploaded the updated REST &amp; Socket schema.
                 </p>
               </div>
 
               {/* Outgoing message */}
-              <div className="ml-auto max-w-[82%] rounded-lg border border-primary/50 bg-[#172b54] px-2.5 py-1.5">
-                <div className="mb-0.5 flex items-center justify-between gap-2 text-[8px] text-blue-200/80">
-                  <span className="font-semibold text-white">You</span>
+              <div className="ml-auto max-w-[82%] rounded-lg border border-[#D6A65D]/35 bg-[#231F19] px-2.5 py-1.5">
+                <div className="mb-0.5 flex items-center justify-between gap-2 text-[8px] text-[#D6A65D]/80">
+                  <span className="font-semibold text-[#F2F0EB]">You</span>
                   <span className="font-mono">10:43</span>
                 </div>
-                <p className="text-[9px] text-blue-50">
+                <p className="text-[9px] text-[#F2F0EB]">
                   Synced! Pulling the new MongoDB indexes now.
                 </p>
               </div>
 
               {/* Shared File Card */}
-              <div className="flex max-w-[90%] items-center justify-between gap-2 rounded-lg border border-[#243459] bg-[#111c33] px-2.5 py-1.5">
+              <div className="flex max-w-[90%] items-center justify-between gap-2 rounded-lg border border-[#292C30] bg-[#1B1E22] px-2.5 py-1.5">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/20 text-accent-blue">
+                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#D6A65D]/14 text-[#D6A65D]">
                     <FileText className="h-3.5 w-3.5" />
                   </div>
                   <div className="min-w-0">
-                    <p className="truncate text-[9px] font-medium text-slate-100">
+                    <p className="truncate text-[9px] font-medium text-[#F2F0EB]">
                       syncsphere-api-v2.pdf
                     </p>
-                    <p className="font-mono text-[8px] text-slate-400">
+                    <p className="font-mono text-[8px] text-[#A3A6AA]">
                       2.4 MB · Instant Exchange
                     </p>
                   </div>
                 </div>
-                <span className="shrink-0 rounded bg-[#1a2744] px-1.5 py-0.5 font-mono text-[8px] text-blue-300">
+                <span className="shrink-0 rounded bg-[#141619] border border-[#292C30] px-1.5 py-0.5 font-mono text-[8px] text-[#D6A65D]">
                   PDF
                 </span>
               </div>
             </div>
 
             {/* Composer */}
-            <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-[#1e2e4f] bg-[#091020] px-2.5 py-1.5">
-              <div className="flex items-center gap-1.5 text-[9px] text-slate-500 truncate">
-                <Paperclip className="h-3 w-3 text-slate-400 shrink-0" />
+            <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-[#292C30] bg-[#0E1013] px-2.5 py-1.5">
+              <div className="flex items-center gap-1.5 text-[9px] text-[#A3A6AA]/70 truncate">
+                <Paperclip className="h-3 w-3 text-[#A3A6AA] shrink-0" />
                 <span className="truncate">Message #core-files...</span>
               </div>
-              <span className="inline-flex shrink-0 items-center gap-1 rounded bg-primary px-2 py-0.5 text-[8px] font-semibold text-white">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded bg-gradient-to-b from-[#DFB470] to-[#C2924C] px-2 py-0.5 text-[8px] font-semibold text-[#0B0C0E]">
                 Send
                 <Send className="h-2 w-2" />
               </span>
@@ -151,10 +151,10 @@ function SyncSpherePreview() {
 
 function ExpenseFlowPreview() {
   const categories = [
-    { label: "Housing", pct: 42, color: "bg-primary" },
-    { label: "Food", pct: 26, color: "bg-accent-blue" },
-    { label: "Utilities", pct: 18, color: "bg-cyan-400" },
-    { label: "Transit", pct: 14, color: "bg-indigo-400" },
+    { label: "Housing", pct: 42, color: "bg-[#D6A65D]" },
+    { label: "Food", pct: 26, color: "bg-[#A87945]" },
+    { label: "Utilities", pct: 18, color: "bg-[#A3A6AA]" },
+    { label: "Transit", pct: 14, color: "bg-[#5A5E64]" },
   ];
 
   const transactions = [
@@ -164,21 +164,21 @@ function ExpenseFlowPreview() {
   ];
 
   return (
-    <div className="flex h-full w-full select-none flex-col bg-[#070d1c] p-2.5 sm:p-3.5 text-[10px] leading-tight text-slate-300">
-      <div className="flex h-full flex-col overflow-hidden rounded-xl border border-[#1e2e4f] bg-[#0b1324] shadow-inner">
+    <div className="flex h-full w-full select-none flex-col bg-[#0B0C0E] text-[10px] leading-tight text-[#A3A6AA]">
+      <div className="flex h-full flex-col overflow-hidden bg-[#141619]">
         {/* Top app bar */}
-        <div className="flex items-center justify-between border-b border-[#1a2744] bg-[#0f1a31] px-3 py-1.5 sm:py-2">
+        <div className="flex items-center justify-between border-b border-[#292C30] bg-[#1B1E22] px-3 py-2">
           <div className="flex items-center gap-2 min-w-0">
             <div className="flex items-center gap-1" aria-hidden="true">
-              <span className="h-2 w-2 rounded-full bg-[#273a63]" />
-              <span className="h-2 w-2 rounded-full bg-[#273a63]" />
-              <span className="h-2 w-2 rounded-full bg-accent-blue" />
+              <span className="h-2 w-2 rounded-full bg-[#292C30]" />
+              <span className="h-2 w-2 rounded-full bg-[#292C30]" />
+              <span className="h-2 w-2 rounded-full bg-[#D6A65D]" />
             </div>
-            <span className="truncate font-mono text-[9px] sm:text-[10px] text-slate-400">
+            <span className="truncate font-mono text-[9px] sm:text-[10px] text-[#A3A6AA]">
               ExpenseFlow · Finance Overview
             </span>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary px-2 py-0.5 text-[8px] sm:text-[9px] font-semibold text-white">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-gradient-to-b from-[#DFB470] to-[#C2924C] px-2 py-0.5 text-[8px] sm:text-[9px] font-semibold text-[#0B0C0E]">
             <Plus className="h-2.5 w-2.5" />
             Add Expense
           </span>
@@ -187,12 +187,12 @@ function ExpenseFlowPreview() {
         <div className="flex flex-1 flex-col justify-between gap-2 p-2 sm:p-2.5 overflow-hidden">
           {/* 3 KPI metric cards */}
           <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
-            <div className="rounded-lg border border-[#1a2744] bg-[#0e172b] p-2">
-              <div className="flex items-center justify-between text-[8px] text-slate-400">
+            <div className="rounded-lg border border-[#292C30] bg-[#1B1E22] p-2">
+              <div className="flex items-center justify-between text-[8px] text-[#A3A6AA]">
                 <span>Balance</span>
-                <Wallet className="h-2.5 w-2.5 text-accent-blue" />
+                <Wallet className="h-2.5 w-2.5 text-[#D6A65D]" />
               </div>
-              <p className="mt-1 font-mono text-[11px] sm:text-xs font-semibold text-white">
+              <p className="mt-1 font-mono text-[11px] sm:text-xs font-semibold text-[#F2F0EB]">
                 $4,820
               </p>
               <span className="mt-0.5 inline-flex items-center gap-0.5 font-mono text-[8px] text-emerald-400">
@@ -201,29 +201,29 @@ function ExpenseFlowPreview() {
               </span>
             </div>
 
-            <div className="rounded-lg border border-[#1a2744] bg-[#0e172b] p-2">
-              <div className="flex items-center justify-between text-[8px] text-slate-400">
+            <div className="rounded-lg border border-[#292C30] bg-[#1B1E22] p-2">
+              <div className="flex items-center justify-between text-[8px] text-[#A3A6AA]">
                 <span>Spent</span>
-                <CreditCard className="h-2.5 w-2.5 text-blue-400" />
+                <CreditCard className="h-2.5 w-2.5 text-[#A87945]" />
               </div>
-              <p className="mt-1 font-mono text-[11px] sm:text-xs font-semibold text-white">
+              <p className="mt-1 font-mono text-[11px] sm:text-xs font-semibold text-[#F2F0EB]">
                 $1,640
               </p>
-              <span className="mt-0.5 block font-mono text-[8px] text-slate-400 truncate">
+              <span className="mt-0.5 block font-mono text-[8px] text-[#A3A6AA] truncate">
                 Budget $2.2k
               </span>
             </div>
 
-            <div className="rounded-lg border border-[#1a2744] bg-[#0e172b] p-2">
-              <div className="flex items-center justify-between text-[8px] text-slate-400">
+            <div className="rounded-lg border border-[#292C30] bg-[#1B1E22] p-2">
+              <div className="flex items-center justify-between text-[8px] text-[#A3A6AA]">
                 <span>Saved</span>
-                <span className="font-mono text-[8px] text-blue-300">68%</span>
+                <span className="font-mono text-[8px] text-[#D6A65D]">68%</span>
               </div>
-              <p className="mt-1 font-mono text-[11px] sm:text-xs font-semibold text-white">
+              <p className="mt-1 font-mono text-[11px] sm:text-xs font-semibold text-[#F2F0EB]">
                 $1,180
               </p>
-              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#1a2744]">
-                <div className="h-full w-[68%] rounded-full bg-gradient-to-r from-primary to-accent-blue" />
+              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[#292C30]">
+                <div className="h-full w-[68%] rounded-full bg-gradient-to-r from-[#A87945] to-[#D6A65D]" />
               </div>
             </div>
           </div>
@@ -231,18 +231,18 @@ function ExpenseFlowPreview() {
           {/* Breakdown + recent transactions */}
           <div className="grid flex-1 grid-cols-12 gap-1.5 sm:gap-2 overflow-hidden">
             {/* Category breakdown */}
-            <div className="col-span-5 hidden flex-col justify-between rounded-lg border border-[#1a2744] bg-[#0e172b] p-2 sm:flex">
-              <p className="font-mono text-[8px] uppercase tracking-wider text-slate-400">
+            <div className="col-span-5 hidden flex-col justify-between rounded-lg border border-[#292C30] bg-[#1B1E22] p-2 sm:flex">
+              <p className="font-mono text-[8px] uppercase tracking-wider text-[#A3A6AA]">
                 Categories
               </p>
               <div className="space-y-1.5">
                 {categories.map((cat) => (
                   <div key={cat.label} className="space-y-0.5">
                     <div className="flex items-center justify-between text-[8px]">
-                      <span className="text-slate-300">{cat.label}</span>
-                      <span className="font-mono text-slate-400">{cat.pct}%</span>
+                      <span className="text-[#F2F0EB]">{cat.label}</span>
+                      <span className="font-mono text-[#A3A6AA]">{cat.pct}%</span>
                     </div>
-                    <div className="h-1 w-full overflow-hidden rounded-full bg-[#1a2744]">
+                    <div className="h-1 w-full overflow-hidden rounded-full bg-[#292C30]">
                       <div
                         className={cn("h-full rounded-full", cat.color)}
                         style={{ width: `${cat.pct}%` }}
@@ -254,15 +254,15 @@ function ExpenseFlowPreview() {
             </div>
 
             {/* Recent activity */}
-            <div className="col-span-12 flex flex-col justify-between rounded-lg border border-[#1a2744] bg-[#0e172b] p-2 sm:col-span-7">
-              <p className="font-mono text-[8px] uppercase tracking-wider text-slate-400">
+            <div className="col-span-12 flex flex-col justify-between rounded-lg border border-[#292C30] bg-[#1B1E22] p-2 sm:col-span-7">
+              <p className="font-mono text-[8px] uppercase tracking-wider text-[#A3A6AA]">
                 Recent Transactions
               </p>
               <div className="space-y-1">
                 {transactions.map((tx) => (
                   <div
                     key={tx.name}
-                    className="flex items-center justify-between rounded-md border border-[#17233d] bg-[#111c33] px-2 py-1"
+                    className="flex items-center justify-between rounded-md border border-[#292C30] bg-[#141619] px-2 py-1"
                   >
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span
@@ -270,7 +270,7 @@ function ExpenseFlowPreview() {
                           "flex h-4 w-4 shrink-0 items-center justify-center rounded",
                           tx.income
                             ? "bg-emerald-500/15 text-emerald-400"
-                            : "bg-primary/15 text-accent-blue"
+                            : "bg-[#D6A65D]/14 text-[#D6A65D]"
                         )}
                       >
                         {tx.income ? (
@@ -280,16 +280,16 @@ function ExpenseFlowPreview() {
                         )}
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-[9px] font-medium text-slate-200">
+                        <p className="truncate text-[9px] font-medium text-[#F2F0EB]">
                           {tx.name}
                         </p>
-                        <p className="text-[7px] text-slate-400">{tx.tag}</p>
+                        <p className="text-[7px] text-[#A3A6AA]">{tx.tag}</p>
                       </div>
                     </div>
                     <span
                       className={cn(
                         "shrink-0 font-mono text-[9px] font-medium",
-                        tx.income ? "text-emerald-400" : "text-slate-200"
+                        tx.income ? "text-emerald-400" : "text-[#F2F0EB]"
                       )}
                     >
                       {tx.amount}

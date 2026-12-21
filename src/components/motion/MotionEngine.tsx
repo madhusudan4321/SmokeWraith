@@ -386,7 +386,7 @@ export function MotionEngine() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2.5px]"
       >
-        <div className="scroll-progress-bar h-full w-full bg-gradient-to-r from-primary via-accent-blue to-blue-300" />
+        <div className="scroll-progress-bar h-full w-full bg-gradient-to-r from-[#A87945] via-[#D6A65D] to-[#E9C98E]" />
       </div>
 
       {/* Floating circular progress Back-to-Top button */}
@@ -414,7 +414,7 @@ export function MotionEngine() {
             cy="24"
             r={radius}
             fill="none"
-            stroke="#60a5fa"
+            stroke="#D6A65D"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeDasharray={circumference}
